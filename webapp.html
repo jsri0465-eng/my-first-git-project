@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Login Demo</title>
+  </head>
+  <body>
+    <h2>Login</h2>
+
+    <input id="email" placeholder="email" value="a@a.com" />
+    <input id="password" placeholder="password" value="1234" type="password" />
+    <button id="btn">Login</button>
+
+    <p id="result"></p>
+
+    <script>
+      const btn = document.getElementById("btn");
+      const result = document.getElementById("result");
+
+      btn.addEventListener("click", async () => {
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+
+        result.textContent = "Logging in...";
+
+        try {
+          const response = await fetch("http://localhost:3000/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok) {
+            result.textContent = "❌ " + data.message;
+            return;
+          }
+
+          result.textContent = `✅ ${data.message}. Welcome, ${data.user.name}!`;
+        } catch (err) {
+          result.textContent = "❌ Network error (is the server running?)";
+        }
+      });
+    </script>
+  </body>
+</html>
